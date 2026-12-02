@@ -50,6 +50,14 @@ h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-b
 .feature .body h3{font-size:2.2rem}
 .body p{margin:0 0 .75rem;color:var(--mute)}
 .tags{font-size:.9rem;font-weight:600}
+.project-links{list-style:none;padding:0;margin:.85rem 0;display:grid;gap:.4rem}
+.project-links a{font-size:.93rem;font-weight:600;text-decoration-color:var(--sun);text-underline-offset:3px}
+.project-details{margin:.9rem 0}
+.project-details summary{font-weight:600;cursor:pointer}
+.project-details .project-links{padding-left:.8rem}
+.source-note{font-size:.83rem;color:var(--mute);margin:.55rem 0 0!important}
+.archive-note{margin:-.5rem 0 1.5rem;color:var(--mute);font-size:.95rem}
+.archive-note a{font-weight:600;text-decoration-color:var(--sun);text-underline-offset:3px}
 .proj[hidden]{display:none}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem}
 .about p{margin:0 0 1rem;max-width:34rem}
@@ -94,9 +102,11 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 
 <section id="work">
 <h2>Selected work</h2>
+<p class="archive-note">Browse the <a href="portfolio-content.md">complete portfolio content and source links ↗</a>.</p>
 <div class="filters" role="group" aria-label="Filter projects">
 <button aria-pressed="true" data-f="all">All</button>
 <button aria-pressed="false" data-f="game">Game</button>
+<button aria-pressed="false" data-f="animation">Animation</button>
 <button aria-pressed="false" data-f="illus">Illustration</button>
 <button aria-pressed="false" data-f="3d">3D</button>
 <button aria-pressed="false" data-f="music">Music</button>
@@ -107,10 +117,74 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <div class="media m-game">Add your best Pulso image here:<br>character turnaround or HUD screen</div>
 <div class="body"><h3>Pulso</h3><p>A four-player co-op action roguelite set on a Filipino tribal island. I lead UI/UX and model the characters, from HUD and menus to class select, lobby, and post-run screens.</p><p>Visual references: Hades and Soul Knight.</p><div class="tags">UI/UX · Character modelling · Capstone, 2026</div></div>
 </article>
-<article class="proj" data-c="illus"><div class="media m-illus">Add an illustration</div><div class="body"><h3>Illustration</h3><p>Digital illustration. Pick your three strongest pieces.</p><div class="tags">Digital painting</div></div></article>
-<article class="proj" data-c="3d"><div class="media m-3d">Add a 3D render</div><div class="body"><h3>3D models</h3><p>Characters and props. Show wireframes next to final renders.</p><div class="tags">Modelling</div></div></article>
+
+<article class="proj" data-c="animation illus">
+<div class="media m-illus">2D animation · illustration</div>
+<div class="body">
+<h3>2D Animation &amp; Illustration</h3>
+<p>A collection of 2D animation, animatic, and digital illustration work.</p>
+<ul class="project-links">
+<li><a href="https://drive.google.com/file/d/1z5IYTIlUNNiHZzXdl61aH6bOvZI47QRd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">2D Animation Showreel ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/view?usp=sharing" target="_blank" rel="noopener noreferrer">Manga to Animatic ↗</a></li>
+</ul>
+<details class="project-details">
+<summary>Illustration — Best Works (5 pieces)</summary>
+<ul class="project-links">
+<li><a href="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 01 ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1e1E8tsd0k6e073Ck5b5fpQk468MrfyEq/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 02 ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1GB2zkvVsUA3D2bCq8ej9gFGxGU0-a_VK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 03 ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1MwuNqpal2fLu2xv5RzWHXW8xyvSCkQLL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 04 ↗</a></li>
+<li><a href="https://drive.google.com/file/d/1JFASaD5yu5OKVRLWnuYNYk0KCi-FxHQv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 05 ↗</a></li>
+</ul>
+</details>
+<div class="tags">2D Animation · Animatic · Illustration</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+</div>
+</article>
+
+<article class="proj" data-c="3d animation">
+<div class="media m-3d">Blender modelling · animation showreel</div>
+<div class="body">
+<h3>3D Animation</h3>
+<p>Blender modelling and animation showreel.</p>
+<ul class="project-links">
+<li><a href="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Blender Modelling &amp; Animation Showreel ↗</a></li>
+</ul>
+<div class="tags">3D Modelling · Animation · Blender</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d137d3d36fb802ba196d78a1d724427" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+</div>
+</article>
+
+<article class="proj" data-c="design">
+<div class="media m-brand">Brand identity · visual direction · UI/UX</div>
+<div class="body">
+<h3>Graphic Design</h3>
+<p>Brand identity and social media graphics, visual direction and UI design, and UI/UX web design projects.</p>
+<ul class="project-links">
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80d0b4c8caa389c3abf9" target="_blank" rel="noopener noreferrer">Brand Identity + Social Media Graphics ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb8094afd8d44fa17f495f" target="_blank" rel="noopener noreferrer">Visual Direction &amp; UI Design ↗</a></li>
+</ul>
+<details class="project-details">
+<summary>UI/UX Web Design — 5 projects / 10 Figma views</summary>
+<ul class="project-links">
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809a9e67fc14370ac80a" target="_blank" rel="noopener noreferrer">Ecommerce Catalog — Prototype ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80e79653def72d25ecbb" target="_blank" rel="noopener noreferrer">Ecommerce Catalog — Wireframes ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800195cbeab7fde4ad44" target="_blank" rel="noopener noreferrer">Music Web Player — Prototype ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80b49da9f96b2bbb17f6" target="_blank" rel="noopener noreferrer">Music Web Player — Wireframes ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80139f0fec90be91df98" target="_blank" rel="noopener noreferrer">Portfolio App — Prototype ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80abb96cfb657b990da8" target="_blank" rel="noopener noreferrer">Portfolio App — Wireframes ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80239a2acd333bb8712e" target="_blank" rel="noopener noreferrer">Hotel Site — Prototype ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809f896eea100c0298cd" target="_blank" rel="noopener noreferrer">Hotel Site — Wireframes ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800a893bc416e9740beb" target="_blank" rel="noopener noreferrer">Ecom — Prototype ↗</a></li>
+<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80ab9429ceaec7549731" target="_blank" rel="noopener noreferrer">Ecom — Wireframes ↗</a></li>
+</ul>
+</details>
+<p class="source-note">Figma embeds open at their original blocks in Notion.</p>
+<div class="tags">Brand Identity · Social Media · Visual Direction · UI/UX</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+</div>
+</article>
 <article class="proj" data-c="music"><div class="media m-music">Add an audio player or link</div><div class="body"><h3>Original music</h3><p>Songwriting and production. One finished track beats five drafts.</p><div class="tags">Songwriting · Production</div></div></article>
-<article class="proj" data-c="design"><div class="media m-brand">Add a brand project</div><div class="body"><h3>Brand and visual design</h3><p>Freelance work. Add the client, the problem, and the result.</p><div class="tags">Freelance</div></div></article>
 <article class="proj" data-c="design"><div class="media m-web">Add a screenshot</div><div class="body"><h3>traQR</h3><p>A QR-based equipment loan tracker kiosk for schools, with a business plan and an interactive prototype.</p><div class="tags">Product design · Prototype</div></div></article>
 </div>
 </section>
