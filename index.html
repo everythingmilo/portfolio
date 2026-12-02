@@ -38,6 +38,13 @@ h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-b
 .proj{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .proj.feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
 .media{min-height:200px;display:grid;place-items:center;text-align:center;padding:1rem;font-size:.9rem;font-weight:600;color:#fff}
+.embedded-media{display:block;padding:0;overflow:hidden;background:#14213D}
+.embedded-media iframe{display:block;width:100%;height:230px;border:0}
+.figma-media{background:linear-gradient(135deg,#2F5D8A,#1F8A8A);font:800 1rem 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
+.figma-media small{font:600 .88rem Figtree,sans-serif;letter-spacing:0}
+.project-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
+.project-link{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;font-size:.9rem;font-weight:600;text-decoration:none}
+.project-link:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .feature .media{min-height:340px}
 .m-game{background:var(--sea)}
 .m-illus{background:var(--hib)}
@@ -108,6 +115,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <button aria-pressed="false" data-f="game">Game</button>
 <button aria-pressed="false" data-f="animation">Animation</button>
 <button aria-pressed="false" data-f="illus">Illustration</button>
+<button aria-pressed="false" data-f="design">Design</button>
 <button aria-pressed="false" data-f="3d">3D</button>
 <button aria-pressed="false" data-f="music">Music</button>
 <button aria-pressed="false" data-f="design">Design</button>
@@ -117,71 +125,165 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <div class="media m-game">Add your best Pulso image here:<br>character turnaround or HUD screen</div>
 <div class="body"><h3>Pulso</h3><p>A four-player co-op action roguelite set on a Filipino tribal island. I lead UI/UX and model the characters, from HUD and menus to class select, lobby, and post-run screens.</p><p>Visual references: Hades and Soul Knight.</p><div class="tags">UI/UX · Character modelling · Capstone, 2026</div></div>
 </article>
-
 <article class="proj" data-c="animation illus">
-<div class="media m-illus">2D animation · illustration</div>
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1z5IYTIlUNNiHZzXdl61aH6bOvZI47QRd/preview" title="2D Animation Showreel preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body">
-<h3>2D Animation &amp; Illustration</h3>
-<p>A collection of 2D animation, animatic, and digital illustration work.</p>
-<ul class="project-links">
-<li><a href="https://drive.google.com/file/d/1z5IYTIlUNNiHZzXdl61aH6bOvZI47QRd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">2D Animation Showreel ↗</a></li>
-<li><a href="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/view?usp=sharing" target="_blank" rel="noopener noreferrer">Manga to Animatic ↗</a></li>
-</ul>
-<details class="project-details">
-<summary>Illustration — Best Works (5 pieces)</summary>
-<ul class="project-links">
-<li><a href="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 01 ↗</a></li>
-<li><a href="https://drive.google.com/file/d/1e1E8tsd0k6e073Ck5b5fpQk468MrfyEq/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 02 ↗</a></li>
-<li><a href="https://drive.google.com/file/d/1GB2zkvVsUA3D2bCq8ej9gFGxGU0-a_VK/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 03 ↗</a></li>
-<li><a href="https://drive.google.com/file/d/1MwuNqpal2fLu2xv5RzWHXW8xyvSCkQLL/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 04 ↗</a></li>
-<li><a href="https://drive.google.com/file/d/1JFASaD5yu5OKVRLWnuYNYk0KCi-FxHQv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Illustration 05 ↗</a></li>
-</ul>
-</details>
-<div class="tags">2D Animation · Animatic · Illustration</div>
-<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+<h3>2D Animation Showreel</h3>
+<p>Selected 2D animation work.</p>
+<div class="tags">2D Animation · Showreel</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Original Notion page ↗</a> · <a href="https://drive.google.com/file/d/1z5IYTIlUNNiHZzXdl61aH6bOvZI47QRd/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
 </div>
 </article>
-
+<article class="proj" data-c="animation">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/preview" title="Manga to Animatic preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="body">
+<h3>Manga to Animatic</h3>
+<p>An animatic adaptation from manga.</p>
+<div class="tags">Animatic · Storytelling</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Original Notion page ↗</a> · <a href="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
 <article class="proj" data-c="3d animation">
-<div class="media m-3d">Blender modelling · animation showreel</div>
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/preview" title="3D Animation Showreel preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body">
-<h3>3D Animation</h3>
+<h3>3D Animation Showreel</h3>
 <p>Blender modelling and animation showreel.</p>
-<ul class="project-links">
-<li><a href="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Blender Modelling &amp; Animation Showreel ↗</a></li>
-</ul>
 <div class="tags">3D Modelling · Animation · Blender</div>
-<p class="source-note"><a href="https://app.notion.com/p/3d137d3d36fb802ba196d78a1d724427" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+<p class="source-note"><a href="https://app.notion.com/p/3d137d3d36fb802ba196d78a1d724427" target="_blank" rel="noopener noreferrer">Original Notion page ↗</a> · <a href="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
 </div>
 </article>
-
-<article class="proj" data-c="design">
-<div class="media m-brand">Brand identity · visual direction · UI/UX</div>
+<article class="proj" data-c="illus">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/preview" title="Illustration 01 preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body">
-<h3>Graphic Design</h3>
-<p>Brand identity and social media graphics, visual direction and UI design, and UI/UX web design projects.</p>
-<ul class="project-links">
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80d0b4c8caa389c3abf9" target="_blank" rel="noopener noreferrer">Brand Identity + Social Media Graphics ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb8094afd8d44fa17f495f" target="_blank" rel="noopener noreferrer">Visual Direction &amp; UI Design ↗</a></li>
-</ul>
-<details class="project-details">
-<summary>UI/UX Web Design — 5 projects / 10 Figma views</summary>
-<ul class="project-links">
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809a9e67fc14370ac80a" target="_blank" rel="noopener noreferrer">Ecommerce Catalog — Prototype ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80e79653def72d25ecbb" target="_blank" rel="noopener noreferrer">Ecommerce Catalog — Wireframes ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800195cbeab7fde4ad44" target="_blank" rel="noopener noreferrer">Music Web Player — Prototype ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80b49da9f96b2bbb17f6" target="_blank" rel="noopener noreferrer">Music Web Player — Wireframes ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80139f0fec90be91df98" target="_blank" rel="noopener noreferrer">Portfolio App — Prototype ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80abb96cfb657b990da8" target="_blank" rel="noopener noreferrer">Portfolio App — Wireframes ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80239a2acd333bb8712e" target="_blank" rel="noopener noreferrer">Hotel Site — Prototype ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809f896eea100c0298cd" target="_blank" rel="noopener noreferrer">Hotel Site — Wireframes ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800a893bc416e9740beb" target="_blank" rel="noopener noreferrer">Ecom — Prototype ↗</a></li>
-<li><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80ab9429ceaec7549731" target="_blank" rel="noopener noreferrer">Ecom — Wireframes ↗</a></li>
-</ul>
-</details>
-<p class="source-note">Figma embeds open at their original blocks in Notion.</p>
-<div class="tags">Brand Identity · Social Media · Visual Direction · UI/UX</div>
-<p class="source-note"><a href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2" target="_blank" rel="noopener noreferrer">Original Notion project ↗</a></p>
+<h3>Illustration 01</h3>
+<p>One of the five pieces listed under “Best Works” in the original Notion portfolio.</p>
+<div class="tags">Digital Illustration · Selected Work</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
+<article class="proj" data-c="illus">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1e1E8tsd0k6e073Ck5b5fpQk468MrfyEq/preview" title="Illustration 02 preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="body">
+<h3>Illustration 02</h3>
+<p>One of the five pieces listed under “Best Works” in the original Notion portfolio.</p>
+<div class="tags">Digital Illustration · Selected Work</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1e1E8tsd0k6e073Ck5b5fpQk468MrfyEq/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
+<article class="proj" data-c="illus">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1GB2zkvVsUA3D2bCq8ej9gFGxGU0-a_VK/preview" title="Illustration 03 preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="body">
+<h3>Illustration 03</h3>
+<p>One of the five pieces listed under “Best Works” in the original Notion portfolio.</p>
+<div class="tags">Digital Illustration · Selected Work</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1GB2zkvVsUA3D2bCq8ej9gFGxGU0-a_VK/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
+<article class="proj" data-c="illus">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1MwuNqpal2fLu2xv5RzWHXW8xyvSCkQLL/preview" title="Illustration 04 preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="body">
+<h3>Illustration 04</h3>
+<p>One of the five pieces listed under “Best Works” in the original Notion portfolio.</p>
+<div class="tags">Digital Illustration · Selected Work</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1MwuNqpal2fLu2xv5RzWHXW8xyvSCkQLL/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
+<article class="proj" data-c="illus">
+<div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1JFASaD5yu5OKVRLWnuYNYk0KCi-FxHQv/preview" title="Illustration 05 preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+<div class="body">
+<h3>Illustration 05</h3>
+<p>One of the five pieces listed under “Best Works” in the original Notion portfolio.</p>
+<div class="tags">Digital Illustration · Selected Work</div>
+<p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1JFASaD5yu5OKVRLWnuYNYk0KCi-FxHQv/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Brand Identity + Social Media Graphics</small></span></div>
+<div class="body">
+<h3>Brand Identity + Social Media Graphics</h3>
+<p>Brand identity work and social media graphics.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80d0b4c8caa389c3abf9" target="_blank" rel="noopener noreferrer">View Figma embed ↗</a>
+</div>
+<div class="tags">Brand Identity · Social Media · Graphic Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Visual Direction & UI Design</small></span></div>
+<div class="body">
+<h3>Visual Direction & UI Design</h3>
+<p>Visual direction and user-interface design work.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb8094afd8d44fa17f495f" target="_blank" rel="noopener noreferrer">View Figma embed ↗</a>
+</div>
+<div class="tags">Visual Direction · UI Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Ecommerce Catalog</small></span></div>
+<div class="body">
+<h3>Ecommerce Catalog</h3>
+<p>Ecommerce catalog UI/UX project, with prototype and wireframe views.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809a9e67fc14370ac80a" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80e79653def72d25ecbb" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
+</div>
+<div class="tags">UI/UX · Web Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Music Web Player</small></span></div>
+<div class="body">
+<h3>Music Web Player</h3>
+<p>Music web player UI/UX project, with prototype and wireframe views.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800195cbeab7fde4ad44" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80b49da9f96b2bbb17f6" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
+</div>
+<div class="tags">UI/UX · Web Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Portfolio App</small></span></div>
+<div class="body">
+<h3>Portfolio App</h3>
+<p>Portfolio app UI/UX project, with prototype and wireframe views.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80139f0fec90be91df98" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80abb96cfb657b990da8" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
+</div>
+<div class="tags">UI/UX · Web Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Hotel Site</small></span></div>
+<div class="body">
+<h3>Hotel Site</h3>
+<p>Hotel website UI/UX project, with prototype and wireframe views.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80239a2acd333bb8712e" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb809f896eea100c0298cd" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
+</div>
+<div class="tags">UI/UX · Web Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
+</div>
+</article>
+<article class="proj" data-c="design">
+<div class="media m-web figma-media"><span>FIGMA PROJECT<br><small>Ecom</small></span></div>
+<div class="body">
+<h3>Ecom</h3>
+<p>Ecommerce UI/UX project, with prototype and wireframe views.</p>
+<div class="project-actions">
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb800a893bc416e9740beb" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://app.notion.com/p/3d137d3d36fb80f1a110fa41dc4c19c2#3d137d3d36fb80ab9429ceaec7549731" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
+</div>
+<div class="tags">UI/UX · Web Design</div>
+<p class="source-note">Opens the original Figma embed in Notion.</p>
 </div>
 </article>
 <article class="proj" data-c="music"><div class="media m-music">Add an audio player or link</div><div class="body"><h3>Original music</h3><p>Songwriting and production. One finished track beats five drafts.</p><div class="tags">Songwriting · Production</div></div></article>
