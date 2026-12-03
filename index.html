@@ -39,19 +39,19 @@ h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-.02em;margin-b
 .proj.feature{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
 .media{min-height:200px;display:grid;place-items:center;text-align:center;padding:1rem;font-size:.9rem;font-weight:600;color:#fff}
 .embedded-media{display:block;padding:0;overflow:hidden;background:#14213D}
-.embedded-media iframe{display:block;width:100%;height:230px;border:0}.embedded-media iframe.figma-embed{height:280px}
-.figma-media{background:linear-gradient(135deg,#2F5D8A,#1F8A8A);font:800 1rem 'Bricolage Grotesque',sans-serif;letter-spacing:.08em}
-.figma-media small{font:600 .88rem Figtree,sans-serif;letter-spacing:0}
+.embedded-media iframe{display:block;width:100%;height:230px;border:0}
+.project-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink);text-decoration:none}
+.project-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.project-thumb span{position:absolute;left:1rem;bottom:1rem;padding:.4rem .8rem;border-radius:999px;background:rgba(20,33,61,.92);color:#fff;font-size:.85rem;font-weight:600}
+.project-thumb:hover img{transform:scale(1.035)}
+.project-thumb.portrait{aspect-ratio:4/5;background:var(--ink)}
+.project-thumb.portrait img{object-fit:contain}
+.proj.feature .project-thumb{height:100%;min-height:340px;aspect-ratio:auto}
+@media (prefers-reduced-motion:reduce){.project-thumb img{transition:none}}
 .project-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin:.9rem 0}
 .project-link{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem;font-size:.9rem;font-weight:600;text-decoration:none}
 .project-link:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .feature .media{min-height:340px}
-.m-game{background:var(--sea)}
-.m-illus{background:var(--hib)}
-.m-3d{background:#5B4B9A}
-.m-music{background:var(--ink);color:var(--bg)}
-.m-brand{background:#C9880B}
-.m-web{background:#2F5D8A}
 .body{padding:1.25rem}
 .body h3{font-size:1.5rem;margin-bottom:.5rem}
 .feature .body h3{font-size:2.2rem}
@@ -94,7 +94,7 @@ dd{margin:0 0 .75rem;color:var(--mute)}
 .cta:hover{filter:brightness(.95)}
 @media (max-width:760px){.offer{grid-template-columns:1fr}}
 footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
-@media (max-width:760px){.proj.feature{grid-template-columns:1fr}.feature .media{min-height:220px}.about{grid-template-columns:1fr}.sun{top:6rem}}
+@media (max-width:760px){.proj.feature{grid-template-columns:1fr}.proj.feature .project-thumb{min-height:220px}.about{grid-template-columns:1fr}.sun{top:6rem}}
 </style>
 </head>
 <body>
@@ -104,7 +104,7 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <header class="hero">
 <div class="sun" aria-hidden="true"></div>
 <h1>Milo</h1>
-<p><b>Digital animation student</b> who illustrates, models in 3D, and makes music. I design the UI and model the characters for <b>Pulso</b>, a co-op roguelite set on a Filipino tribal island.</p>
+<p><b>Digital animation student and multidisciplinary designer</b> working across illustration, 3D, and UI/UX. I lead the interface design and character modelling for <b>Pulso</b>, a Filipino-inspired co-op roguelite.</p>
 </header>
 
 <section id="work">
@@ -117,12 +117,20 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <button aria-pressed="false" data-f="illus">Illustration</button>
 <button aria-pressed="false" data-f="design">Design</button>
 <button aria-pressed="false" data-f="3d">3D</button>
-<button aria-pressed="false" data-f="music">Music</button>
 </div>
 <div class="grid">
 <article class="proj feature" data-c="game 3d design">
-<div class="media m-game">Add your best Pulso image here:<br>character turnaround or HUD screen</div>
-<div class="body"><h3>Pulso</h3><p>A four-player co-op action roguelite set on a Filipino tribal island. I lead UI/UX and model the characters, from HUD and menus to class select, lobby, and post-run screens.</p><p>Visual references: Hades and Soul Knight.</p><div class="tags">UI/UX · Character modelling · Capstone, 2026</div></div>
+<a class="project-thumb" href="https://www.figma.com/design/lvtFjXgmSR3ZbI3UoOcq5S/Pulso-UI-Design?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Pulso UI design in Figma">
+<img src="assets/figma/pulso-main-menu.png" alt="Pulso game main menu UI design" loading="lazy">
+<span>Explore Pulso UI ↗</span>
+</a>
+<div class="body">
+<h3>Pulso</h3>
+<p>A four-player co-op action roguelite set on a Filipino-inspired island. I lead UI/UX and character modelling, shaping the experience from menus and character selection to the in-game interface.</p>
+<p>Visual direction and interface screens are documented in the linked Figma file.</p>
+<div class="tags">Game UI/UX · Character Modelling · Capstone, 2026</div>
+<div class="project-actions"><a class="project-link" href="https://www.figma.com/design/lvtFjXgmSR3ZbI3UoOcq5S/Pulso-UI-Design?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View UI design ↗</a></div>
+</div>
 </article>
 <article class="proj" data-c="animation illus">
 <div class="media embedded-media"><iframe src="https://drive.google.com/file/d/1z5IYTIlUNNiHZzXdl61aH6bOvZI47QRd/preview" title="2D Animation Showreel preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
@@ -196,77 +204,106 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <p class="source-note"><a href="https://app.notion.com/p/3d437d3d36fb8082aa06cc1045e6c07a" target="_blank" rel="noopener noreferrer">Illustration collection ↗</a> · <a href="https://drive.google.com/file/d/1JFASaD5yu5OKVRLWnuYNYk0KCi-FxHQv/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></p>
 </div>
 </article>
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FfUjBNAjjycRsz8SNnuRZr8%3Fnode-id%3D16-2%26t%3DavnIXKxeOPJmljZc-6" title="Brand Identity and Social Media Graphics Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb " href="https://www.figma.com/proto/fUjBNAjjycRsz8SNnuRZr8?node-id=16-2&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Brand Identity + Social Media Graphics in Figma">
+<img src="assets/figma/brand-identity-social.png" alt="Brand Identity + Social Media Graphics — selected Figma screen" loading="lazy">
+<span>View prototype ↗</span>
+</a>
 <div class="body">
 <h3>Brand Identity + Social Media Graphics</h3>
-<p>Brand identity explorations and social media graphics, presented as an interactive Figma prototype.</p>
-<div class="project-actions"><a class="project-link" href="https://www.figma.com/proto/fUjBNAjjycRsz8SNnuRZr8?node-id=16-2&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Open prototype ↗</a></div>
+<p>A visual identity system with logo variations, color and type direction, and social media applications.</p>
+<div class="project-actions">
+<a class="project-link" href="https://www.figma.com/proto/fUjBNAjjycRsz8SNnuRZr8?node-id=16-2&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a>
+
+</div>
 <div class="tags">Brand Identity · Social Media · Graphic Design</div>
 </div>
 </article>
+
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FlvtFjXgmSR3ZbI3UoOcq5S%2FPulso-UI-Design%3Fm%3Dauto%26t%3DavnIXKxeOPJmljZc-6" title="Visual Direction and UI Design Figma file" loading="lazy" allowfullscreen></iframe></div>
-<div class="body">
-<h3>Visual Direction &amp; UI Design</h3>
-<p>Visual direction and interface design work for Pulso, from its visual language to its UI system.</p>
-<div class="project-actions"><a class="project-link" href="https://www.figma.com/design/lvtFjXgmSR3ZbI3UoOcq5S/Pulso-UI-Design?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Open Figma file ↗</a></div>
-<div class="tags">Visual Direction · UI Design · Pulso</div>
-</div>
-</article>
-<article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F7kb87IVfdmykkWGuJFfSGm%2FProject-NICHI--Prototype-%3Fm%3Dauto%26t%3DavnIXKxeOPJmljZc-6" title="Ecommerce Catalog Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb " href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Ecommerce Catalog in Figma">
+<img src="assets/figma/nichi-catalog.png" alt="Ecommerce Catalog — selected Figma screen" loading="lazy">
+<span>View prototype ↗</span>
+</a>
 <div class="body">
 <h3>Ecommerce Catalog</h3>
-<p>An ecommerce catalog UI/UX concept, with its interactive prototype in Figma.</p>
-<div class="project-actions"><a class="project-link" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Open prototype ↗</a></div>
+<p>An appliance-storefront experience covering product discovery, catalog browsing, and the shopping journey.</p>
+<div class="project-actions">
+<a class="project-link" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a>
+<a class="project-link" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?node-id=2270-1133&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Desktop wireframes ↗</a>
+<a class="project-link" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?node-id=2273-3308&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Mobile wireframes ↗</a>
+</div>
 <div class="tags">UI/UX · Ecommerce · Web Design</div>
 </div>
 </article>
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2FXkw5c8hToZ7vTMxfCK7yex%3Fnode-id%3D39-118%26t%3DavnIXKxeOPJmljZc-6" title="Music Web Player Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb " href="https://www.figma.com/proto/Xkw5c8hToZ7vTMxfCK7yex?node-id=39-118&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Music Web Player in Figma">
+<img src="assets/figma/music-web-player.png" alt="Music Web Player — selected Figma screen" loading="lazy">
+<span>View prototype ↗</span>
+</a>
 <div class="body">
 <h3>Music Web Player</h3>
-<p>A music web player UI/UX project, with an interactive prototype and a separate wireframe file.</p>
+<p>A desktop music-streaming interface with discovery, playlists, recent listening, and playback controls.</p>
 <div class="project-actions">
-<a class="project-link" href="https://www.figma.com/proto/Xkw5c8hToZ7vTMxfCK7yex?node-id=39-118&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://www.figma.com/proto/Xkw5c8hToZ7vTMxfCK7yex?node-id=39-118&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a>
 <a class="project-link" href="https://www.figma.com/design/Xkw5c8hToZ7vTMxfCK7yex/soptify?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
 </div>
 <div class="tags">UI/UX · Web Design · Music</div>
 </div>
 </article>
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2Fgq02nJU2j0XZVYxicdxnNg%2FUntitled%3Fm%3Dauto%26t%3DavnIXKxeOPJmljZc-6" title="Portfolio App Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb portrait" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Portfolio App in Figma">
+<img src="assets/figma/portfolio-app.png" alt="Portfolio App — selected Figma screen" loading="lazy">
+<span>View design ↗</span>
+</a>
 <div class="body">
 <h3>Portfolio App</h3>
-<p>A portfolio app UI/UX project, presented as an interactive Figma file.</p>
-<div class="project-actions"><a class="project-link" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Open prototype ↗</a></div>
+<p>A mobile portfolio concept with dedicated gallery, about, and contact screens.</p>
+<div class="project-actions">
+<a class="project-link" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View design ↗</a>
+<a class="project-link" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?node-id=74-347&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Desktop wireframes ↗</a>
+<a class="project-link" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?node-id=74-3&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Mobile wireframes ↗</a>
+</div>
 <div class="tags">UI/UX · App Design · Portfolio</div>
 </div>
 </article>
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2F7SA3eXYP5IOw8YuAqUp7W2%3Fnode-id%3D56-1002%26t%3DavnIXKxeOPJmljZc-6" title="Hotel Site Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb " href="https://www.figma.com/proto/7SA3eXYP5IOw8YuAqUp7W2?node-id=56-1002&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Hotel Site in Figma">
+<img src="assets/figma/hotel-homepage.png" alt="Hotel Site — selected Figma screen" loading="lazy">
+<span>View prototype ↗</span>
+</a>
 <div class="body">
 <h3>Hotel Site</h3>
-<p>A hotel website UI/UX concept, with an interactive prototype and supporting wireframes.</p>
+<p>A hotel discovery and booking experience, with location browsing, room selection, and checkout screens.</p>
 <div class="project-actions">
-<a class="project-link" href="https://www.figma.com/proto/7SA3eXYP5IOw8YuAqUp7W2?node-id=56-1002&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Prototype ↗</a>
+<a class="project-link" href="https://www.figma.com/proto/7SA3eXYP5IOw8YuAqUp7W2?node-id=56-1002&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a>
 <a class="project-link" href="https://www.figma.com/design/7SA3eXYP5IOw8YuAqUp7W2/AirBnB?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Wireframes ↗</a>
 </div>
 <div class="tags">UI/UX · Hospitality · Web Design</div>
 </div>
 </article>
+
 <article class="proj" data-c="design">
-<div class="media embedded-media"><iframe class="figma-embed" src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F21cp7MaZyJQANaWFCeDouP%2Fbaby-powder%3Fm%3Dauto%26t%3DavnIXKxeOPJmljZc-6" title="Ecom Figma prototype" loading="lazy" allowfullscreen></iframe></div>
+<a class="project-thumb " href="https://www.figma.com/design/21cp7MaZyJQANaWFCeDouP/baby-powder?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Ecom in Figma">
+<img src="assets/figma/ecom-baby-powder.png" alt="Ecom — selected Figma screen" loading="lazy">
+<span>View design ↗</span>
+</a>
 <div class="body">
 <h3>Ecom</h3>
-<p>An ecommerce interface concept for a baby powder product, with its design and prototype in Figma.</p>
-<div class="project-actions"><a class="project-link" href="https://www.figma.com/design/21cp7MaZyJQANaWFCeDouP/baby-powder?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Open prototype ↗</a></div>
+<p>A product-commerce experience for baby powder, including product details, cart, and checkout screens.</p>
+<div class="project-actions">
+<a class="project-link" href="https://www.figma.com/design/21cp7MaZyJQANaWFCeDouP/baby-powder?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View design ↗</a>
+
+</div>
 <div class="tags">UI/UX · Ecommerce · Product Design</div>
 </div>
 </article>
-<article class="proj" data-c="music"><div class="media m-music">Add an audio player or link</div><div class="body"><h3>Original music</h3><p>Songwriting and production. One finished track beats five drafts.</p><div class="tags">Songwriting · Production</div></div></article>
-<article class="proj" data-c="design"><div class="media m-web">Add a screenshot</div><div class="body"><h3>traQR</h3><p>A QR-based equipment loan tracker kiosk for schools, with a business plan and an interactive prototype.</p><div class="tags">Product design · Prototype</div></div></article>
+<article class="proj" data-c="design"><div class="body"><h3>traQR</h3><p>A QR-based equipment loan tracker kiosk for schools, with a business plan and an interactive prototype.</p><div class="tags">Product design · Prototype</div></div></article>
 </div>
 </section>
 
@@ -319,15 +356,14 @@ footer{padding:2rem 0 3rem;color:var(--mute);font-size:.9rem}
 <p>Before Pulso, I worked on a student publication, shooting and editing video and recording voiceovers, and I've taken freelance brand and visual design projects.</p></div>
 <dl>
 <dt>Looking for</dt><dd>On-the-job training in digital animation or multimedia</dd>
-<dt>Tools</dt><dd>Add the software you actually use here</dd>
 <dt>Skills</dt><dd>Digital illustration, 3D modelling, UI/UX, music production, video editing</dd>
 </dl>
 </section>
 
 <section id="contact" class="contact">
 <h2>Contact</h2>
-<p><a class="big" href="mailto:your@email.com">your@email.com</a></p>
-<p><a href="https://instagram.com/misformilo_">Instagram: @misformilo_</a></p>
+<p><a href="https://instagram.com/misformilo_" target="_blank" rel="noopener noreferrer">Instagram: @misformilo_</a></p>
+<p><a href="https://github.com/everythingmilo" target="_blank" rel="noopener noreferrer">GitHub: @everythingmilo</a></p>
 </section>
 <footer>© 2026 Mike Andrei Nieto</footer>
 </div>
