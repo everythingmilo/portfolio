@@ -138,6 +138,16 @@ section h2{letter-spacing:-.055em}
  .reveal{opacity:1;transform:none;transition:none}
  .proj,.filters button,.cta{transition:none}
 }
+
+.contact{padding:5rem 0 6rem;border-top:1px solid var(--line)}
+.contact h2{max-width:13ch;font-size:clamp(2.7rem,8vw,6rem);letter-spacing:-.065em;line-height:.95}
+.contact-intro{max-width:34rem;color:var(--mute);margin:1.3rem 0}
+.contact-email{display:inline-block;font:800 clamp(1.25rem,4.7vw,3rem)/1.2 'Bricolage Grotesque',sans-serif;text-decoration-color:var(--sun);text-decoration-thickness:5px;text-underline-offset:8px;overflow-wrap:anywhere}
+.contact-email span{color:var(--hib)}
+.contact-social{display:flex;gap:1.2rem;margin-top:2rem}
+.contact-social a{font-weight:600;text-decoration-color:var(--sun);text-underline-offset:4px}
+@media(max-width:760px){.contact{padding:3.5rem 0 4rem}.contact-email{font-size:clamp(1.15rem,6vw,2rem)}}
+
 </style>
 </head>
 <body>
@@ -404,9 +414,10 @@ section h2{letter-spacing:-.055em}
 </section>
 
 <section id="contact" class="contact">
-<h2>Contact</h2>
-<p><a href="https://instagram.com/misformilo_" target="_blank" rel="noopener noreferrer">Instagram: @misformilo_</a></p>
-<p><a href="https://github.com/everythingmilo" target="_blank" rel="noopener noreferrer">GitHub: @everythingmilo</a></p>
+<h2>Let’s make something memorable.</h2>
+<p class="contact-intro">Have a project, internship opportunity, or collaboration in mind? I’d love to hear about it.</p>
+<a class="contact-email" href="mailto:mikeandreinieto@gmail.com">mikeandreinieto@gmail.com <span aria-hidden="true">↗</span></a>
+<div class="contact-social"><a href="https://instagram.com/misformilo_" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href="https://github.com/everythingmilo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
 </section>
 <footer>© 2026 Mike Andrei Nieto</footer>
 </div>
@@ -414,12 +425,19 @@ section h2{letter-spacing:-.055em}
 
 const themeButton=document.querySelector('.theme-toggle');
 const savedTheme=localStorage.getItem('milo-theme');
-if(savedTheme) document.documentElement.dataset.theme=savedTheme;
+const systemPrefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;
+document.documentElement.dataset.theme=savedTheme || (systemPrefersDark?'dark':'light');
+function updateThemeLabel(){
+ const dark=document.documentElement.dataset.theme==='dark';
+ themeButton.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme');
+ themeButton.setAttribute('aria-pressed',String(dark));
+}
+updateThemeLabel();
 themeButton.addEventListener('click',function(){
  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
  document.documentElement.dataset.theme=next;
  localStorage.setItem('milo-theme',next);
- themeButton.setAttribute('aria-label','Switch to '+(next==='dark'?'light':'dark')+' theme');
+ updateThemeLabel();
 });
 const revealItems=document.querySelectorAll('.hero p, section h2, .proj, .offer > div, .about dl, .contact p');
 revealItems.forEach(function(item){item.classList.add('reveal')});
