@@ -13,7 +13,6 @@
 <style>
 /* 1. TOKENS */
 :root{--bg:#f7f8fa;--ink:#14213d;--mute:#4b5873;--gold:#d7ad4b;--card:#fff;--line:#d5dce5;--navy:#14213d;--on-navy:#f7f8fa;--on-navy-mute:#c9d3e3;--sun-alpha:.5;--sun-size:clamp(150px,30vw,380px);--fd:'Archivo',system-ui,sans-serif;--fu:'Archivo',system-ui,sans-serif;--fb:'Newsreader',Georgia,serif;--r-sm:6px;--r-md:14px;--r-lg:24px;--ease:cubic-bezier(.2,.8,.2,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1830;--ink:#eaf0f2;--mute:#a5b2c8;--card:#17233f;--line:#2b3b5e;--sun-alpha:.22;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0f1830;--ink:#eaf0f2;--mute:#a5b2c8;--card:#17233f;--line:#2b3b5e;--sun-alpha:.22;color-scheme:dark}
 
 /* 2. BASE */
@@ -38,12 +37,12 @@ h1,h2,h3,h4,h5{margin:0;font-family:var(--fd);font-stretch:112%;line-height:1}
 
 /* 3. SKY: the sun lives behind all content (z-index 0 under everything at 1+) */
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.sun{--sx:84vw;--sy:26vh;--h:.2;--warm:8%;position:absolute;left:0;top:0;width:var(--sun-size);aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--gold),#e8863a var(--warm));box-shadow:0 0 90px 30px color-mix(in srgb,var(--gold) 40%,transparent);opacity:var(--sun-alpha);transform:translate3d(calc(var(--sx) - 50%),calc(var(--sy) - 50%),0) scale(calc(1 + .12*var(--h)));will-change:transform;animation:dawn 1.4s ease both}
+.sun{--sx:84vw;--sy:26vh;--h:.2;--warm:8%;position:absolute;left:0;top:0;width:var(--sun-size);aspect-ratio:1;border-radius:50%;background:var(--gold);background:color-mix(in srgb,var(--gold),#e8863a var(--warm));box-shadow:0 0 90px 30px rgba(215,173,75,.4);box-shadow:0 0 90px 30px color-mix(in srgb,var(--gold) 40%,transparent);opacity:var(--sun-alpha);transform:translate3d(calc(var(--sx) - 50%),calc(var(--sy) - 50%),0) scale(calc(1 + .12*var(--h)));will-change:transform;animation:dawn 1.4s ease both}
 @keyframes dawn{from{opacity:0}}
 main,.site-footer{position:relative;z-index:1}
 
 /* 4. HEADER */
-.site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}
+.site-header{position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line);background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1rem;padding-block:.5rem}
 .wordmark{font:800 1.25rem var(--fd);font-stretch:125%;letter-spacing:-.02em;text-decoration:none}
 .wordmark span{margin-left:2px;font:600 .65rem var(--fu);vertical-align:top}
@@ -67,6 +66,7 @@ main,.site-footer{position:relative;z-index:1}
 .grid-title{margin:2.5rem 0 1rem;font-size:1.45rem}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:1rem}
 .span3{grid-column:span 3}
+.span4{grid-column:1/-1}
 .project{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-md);background:var(--card);transition:border-color .2s}
 .project:hover{border-color:var(--gold)}
 .thumb{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--navy);text-decoration:none}
@@ -82,7 +82,10 @@ main,.site-footer{position:relative;z-index:1}
 .pill{display:inline-flex;align-items:center;min-height:36px;font-size:.9rem;font-weight:600;text-decoration:underline var(--gold) 2px;text-underline-offset:4px}
 .pill:hover{text-decoration-color:var(--ink)}
 .project.feature{display:grid;grid-column:1/-1;grid-template-columns:1.2fr 1fr;border-radius:var(--r-lg);background:var(--navy);color:var(--on-navy)}
-.feature .thumb{height:100%;min-height:260px;aspect-ratio:auto}
+.project.feature{min-height:340px}
+.feature .thumb,.feature .embed{height:100%;min-height:340px;aspect-ratio:auto}
+.feature.rev{grid-template-columns:1fr 1.2fr}
+.rev .thumb,.rev .embed{order:2}
 .feature .body{justify-content:center;padding:clamp(1rem,2.5vw,1.75rem)}
 .feature h4{font-size:1.8rem}
 .feature .body p{color:var(--on-navy-mute)}
@@ -101,6 +104,7 @@ main,.site-footer{position:relative;z-index:1}
 .embeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:.25rem 1rem 1rem}
 .ev .embed{overflow:hidden;margin-bottom:.4rem;border-radius:var(--r-sm)}
 .ev .actions{padding-top:0}
+@media(min-width:901px){.span4 .rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .project[hidden]{display:none}
 
 /* 7. PROOF */
@@ -154,21 +158,13 @@ dd{margin:0 0 .75rem;color:var(--mute)}
 .hero{min-height:56vh;padding-block:4rem}
 .hero h1{font-size:clamp(6rem,26vw,12rem);letter-spacing:-.02em}
 .project.feature,.about,.offer,.proof{grid-template-columns:1fr}
+.project.feature{min-height:0}
 .feature .thumb{height:auto;min-height:0;aspect-ratio:16/10}
+.feature .embed{height:auto;min-height:0;aspect-ratio:16/9}
+.rev .thumb,.rev .embed{order:0}
 .proof>*{grid-column:1!important}
 .contact{padding-block:3.5rem 4rem}
 .contact-email{font-size:clamp(1.15rem,6vw,2rem)}
-}
-
-/* Keep every featured project on the same Pulso-sized canvas */
-.project[data-featured]{display:grid;grid-column:1/-1;grid-template-columns:1.2fr 1fr;grid-template-rows:minmax(360px,clamp(360px,34vw,440px));border-radius:var(--r-lg);background:var(--navy);color:var(--on-navy)}
-.project[data-featured] .thumb,.project[data-featured] .embed{height:100%;min-height:0;aspect-ratio:auto;overflow:hidden}
-.project[data-featured] .body{justify-content:center;padding:clamp(1rem,2.5vw,1.75rem)}
-.project[data-featured] .body p{color:var(--on-navy-mute)}
-.project[data-featured] .body .tags{color:var(--gold)}
-@media(max-width:760px){
- .project[data-featured]{grid-template-columns:1fr;grid-template-rows:auto}
- .project[data-featured] .thumb,.project[data-featured] .embed{height:auto;aspect-ratio:16/9}
 }
 </style>
 </head>
@@ -208,15 +204,15 @@ dd{margin:0 0 .75rem;color:var(--mute)}
 <a class="thumb" href="https://www.figma.com/design/lvtFjXgmSR3ZbI3UoOcq5S/Pulso-UI-Design?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Pulso in Figma"><img src="assets/figma/pulso-main-menu.png" width="1200" height="675" alt="Pulso game main menu UI design" loading="lazy"></a>
 <div class="body"><h4>Pulso</h4><p>A four-player co-op action roguelite set on a Filipino-inspired island. I lead UI/UX and character modelling, shaping the experience from menus and character selection to the in-game interface.</p><p>Visual direction and interface screens are documented in the linked Figma file.</p><p class="tags">Game UI/UX · Character Modelling · Capstone, 2026</p><div class="actions"><a class="pill" href="https://www.figma.com/design/lvtFjXgmSR3ZbI3UoOcq5S/Pulso-UI-Design?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View UI design ↗</a></div></div>
 </article>
-<article class="project" data-c="design" data-featured>
+<article class="project feature rev" data-c="design" data-featured>
 <a class="thumb" href="https://www.figma.com/proto/fUjBNAjjycRsz8SNnuRZr8?node-id=16-2&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Brand Identity + Social Media Graphics in Figma"><img src="assets/figma/brand-identity-social.png" width="1200" height="886" alt="Brand Identity + Social Media Graphics — selected Figma screen" loading="lazy"></a>
 <div class="body"><h4>Brand Identity + Social Media Graphics</h4><p>A visual identity system with logo variations, color and type direction, and social media applications.</p><p class="tags">Brand Identity · Social Media · Graphic Design</p><div class="actions"><a class="pill" href="https://www.figma.com/proto/fUjBNAjjycRsz8SNnuRZr8?node-id=16-2&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a></div></div>
 </article>
-<article class="project collection span3" data-c="design">
+<article class="project collection span4" data-c="design">
 <div class="body"><h4>UI/UX</h4><p>Prototypes and wireframes for five web and app interfaces.</p><p class="tags">UI/UX · Web Design · App Design · Ecommerce</p></div>
 <ul class="rows"><li><a class="mini" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Ecommerce Catalog in Figma"><img src="assets/figma/nichi-catalog.png" width="643" height="1200" alt="Ecommerce Catalog — selected Figma screen" loading="lazy"></a><div><h5>Ecommerce Catalog</h5><p>An appliance-storefront experience covering product discovery, catalog browsing, and the shopping journey.</p><div class="actions"><a class="pill" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a><a class="pill" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?node-id=2270-1133&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Desktop wireframes ↗</a><a class="pill" href="https://www.figma.com/design/7kb87IVfdmykkWGuJFfSGm/Project-NICHI--Prototype-?node-id=2273-3308&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Mobile wireframes ↗</a></div></div></li><li><a class="mini" href="https://www.figma.com/proto/Xkw5c8hToZ7vTMxfCK7yex?node-id=39-118&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Music Web Player in Figma"><img src="assets/figma/music-web-player.png" width="1200" height="678" alt="Music Web Player — selected Figma screen" loading="lazy"></a><div><h5>Music Web Player</h5><p>A desktop music-streaming interface with discovery, playlists, recent listening, and playback controls.</p><div class="actions"><a class="pill" href="https://www.figma.com/proto/Xkw5c8hToZ7vTMxfCK7yex?node-id=39-118&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a><a class="pill" href="https://www.figma.com/design/Xkw5c8hToZ7vTMxfCK7yex/soptify?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Wireframes ↗</a></div></div></li><li><a class="mini" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Portfolio App in Figma"><img src="assets/figma/portfolio-app.png" width="423" height="1156" alt="Portfolio App — selected Figma screen" loading="lazy"></a><div><h5>Portfolio App</h5><p>A mobile portfolio concept with dedicated gallery, about, and contact screens.</p><div class="actions"><a class="pill" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View design ↗</a><a class="pill" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?node-id=74-347&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Desktop wireframes ↗</a><a class="pill" href="https://www.figma.com/design/gq02nJU2j0XZVYxicdxnNg/Untitled?node-id=74-3&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Mobile wireframes ↗</a></div></div></li><li><a class="mini" href="https://www.figma.com/proto/7SA3eXYP5IOw8YuAqUp7W2?node-id=56-1002&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Hotel Site in Figma"><img src="assets/figma/hotel-homepage.png" width="1037" height="1200" alt="Hotel Site — selected Figma screen" loading="lazy"></a><div><h5>Hotel Site</h5><p>A hotel discovery and booking experience, with location browsing, room selection, and checkout screens.</p><div class="actions"><a class="pill" href="https://www.figma.com/proto/7SA3eXYP5IOw8YuAqUp7W2?node-id=56-1002&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View prototype ↗</a><a class="pill" href="https://www.figma.com/design/7SA3eXYP5IOw8YuAqUp7W2/AirBnB?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">Wireframes ↗</a></div></div></li><li><a class="mini" href="https://www.figma.com/design/21cp7MaZyJQANaWFCeDouP/baby-powder?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer" aria-label="Open Ecom in Figma"><img src="assets/figma/ecom-baby-powder.png" width="1200" height="854" alt="Ecom — selected Figma screen" loading="lazy"></a><div><h5>Ecom</h5><p>A product-commerce experience for baby powder, including product details, cart, and checkout screens.</p><div class="actions"><a class="pill" href="https://www.figma.com/design/21cp7MaZyJQANaWFCeDouP/baby-powder?m=auto&amp;t=avnIXKxeOPJmljZc-6" target="_blank" rel="noopener noreferrer">View design ↗</a></div></div></li></ul>
 </article>
-<article class="project" data-c="3d" data-featured>
+<article class="project feature" data-c="3d" data-featured>
 <div class="embed"><iframe src="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/preview" title="3D Animation Showreel preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body"><h4>3D Animation Showreel</h4><p>Blender modelling and animation showreel.</p><p class="tags">3D Modelling · Animation · Blender</p><div class="actions"><a class="pill" href="https://drive.google.com/file/d/1qA7a59VGB2r_MU-FwRuro6XlHSSGnEy5/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></div></div>
 </article>
@@ -228,7 +224,7 @@ dd{margin:0 0 .75rem;color:var(--mute)}
 <div class="embed"><iframe src="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/preview" title="Manga to Animatic preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body"><h4>Manga to Animatic</h4><p>An animatic adaptation from manga.</p><p class="tags">Animatic · Storytelling</p><div class="actions"><a class="pill" href="https://drive.google.com/file/d/1lfG__xtVETwdnyrOt19sZ3ydv-K6l1pa/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></div></div>
 </article>
-<article class="project" data-c="illus" data-featured>
+<article class="project feature rev" data-c="illus" data-featured>
 <div class="embed"><iframe src="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/preview" title="Best work preview" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
 <div class="body"><h4>Best work</h4><p class="tags">Digital Illustration · Selected Work</p><div class="actions"><a class="pill" href="https://drive.google.com/file/d/1gsX9e1azY6lOGD94J8iOiXkczZpQq8p8/view" target="_blank" rel="noopener noreferrer">Open full file ↗</a></div></div>
 </article>
@@ -332,16 +328,17 @@ toggle.addEventListener('click', () => {
 /* SUN: glides bottom-left to bottom-right as you scroll. It eases toward its target,
    grows and warms near the horizon, and rises into place on load. */
 const sun = $('.sun')[0];
-if (!reduce.matches) {
-  let frame = 0, ready = false, intro = 1;
+{
+  /* Reduced motion: the sun still follows your scroll, just without easing or the rise-in. */
+  const ease = reduce.matches ? 1 : 0.12;
+  let frame = 0, ready = false, intro = reduce.matches ? 0 : 1;
   let tx, ty, th, cx, cy, ch;
   const aim = () => {
-    const scroller = document.scrollingElement || root;
-    const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
-    const p = Math.min(1, Math.max(0, scroller.scrollTop / max));
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    const p = Math.min(1, Math.max(0, scrollY / max));
     const arc = Math.sin(Math.PI * p);
     tx = innerWidth * (0.08 + 0.84 * p);
-    ty = innerHeight * (1 - 0.78 * arc);
+    ty = innerHeight * (0.88 - 0.68 * arc);
     th = 1 - arc;                       /* 1 at the horizon, 0 at noon */
   };
   const step = () => {
@@ -350,9 +347,9 @@ if (!reduce.matches) {
     intro += (0 - intro) * 0.045;
     const lift = intro * innerHeight * 0.3;
     if (!ready) { cx = tx; cy = ty + lift; ch = th; ready = true; }
-    cx += (tx - cx) * 0.12;
-    cy += (ty + lift - cy) * 0.12;
-    ch += (th - ch) * 0.12;
+    cx += (tx - cx) * ease;
+    cy += (ty + lift - cy) * ease;
+    ch += (th - ch) * ease;
     sun.style.setProperty('--sx', cx.toFixed(1) + 'px');
     sun.style.setProperty('--sy', cy.toFixed(1) + 'px');
     sun.style.setProperty('--h', ch.toFixed(3));
@@ -362,10 +359,8 @@ if (!reduce.matches) {
     }
   };
   const kick = () => { frame = frame || requestAnimationFrame(step); };
-  document.addEventListener('scroll', kick, { passive: true, capture: true });
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
-  if ('ResizeObserver' in window) new ResizeObserver(kick).observe(document.documentElement);
   kick();
 }
 
