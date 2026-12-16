@@ -304,7 +304,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const toggle = $('.theme-toggle')[0];
 let saved = null;
 try { saved = localStorage.getItem('milo-theme'); } catch (e) {}
-root.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+root.dataset.theme = saved || 'light';
 const syncToggle = () => {
   const dark = root.dataset.theme === 'dark';
   toggle.setAttribute('aria-label', 'Switch to ' + (dark ? 'light' : 'dark') + ' theme');
@@ -325,8 +325,9 @@ if (!reduce.matches) {
   let frame = 0, ready = false, intro = 1;
   let tx, ty, th, cx, cy, ch;
   const aim = () => {
-    const max = Math.max(1, root.scrollHeight - innerHeight);
-    const p = Math.min(1, Math.max(0, scrollY / max));
+    const scroller = document.scrollingElement || root;
+    const max = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+    const p = Math.min(1, Math.max(0, scroller.scrollTop / max));
     const arc = Math.sin(Math.PI * p);
     tx = innerWidth * (0.08 + 0.84 * p);
     ty = innerHeight * (1 - 0.78 * arc);
@@ -350,8 +351,10 @@ if (!reduce.matches) {
     }
   };
   const kick = () => { frame = frame || requestAnimationFrame(step); };
+  document.addEventListener('scroll', kick, { passive: true, capture: true });
   addEventListener('scroll', kick, { passive: true });
   addEventListener('resize', kick);
+  if ('ResizeObserver' in window) new ResizeObserver(kick).observe(document.documentElement);
   kick();
 }
 
