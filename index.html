@@ -159,6 +159,17 @@ dd{margin:0 0 .75rem;color:var(--mute)}
 .contact{padding-block:3.5rem 4rem}
 .contact-email{font-size:clamp(1.15rem,6vw,2rem)}
 }
+
+/* Keep every featured project on the same Pulso-sized canvas */
+.project[data-featured]{display:grid;grid-column:1/-1;grid-template-columns:1.2fr 1fr;grid-template-rows:minmax(360px,clamp(360px,34vw,440px));border-radius:var(--r-lg);background:var(--navy);color:var(--on-navy)}
+.project[data-featured] .thumb,.project[data-featured] .embed{height:100%;min-height:0;aspect-ratio:auto;overflow:hidden}
+.project[data-featured] .body{justify-content:center;padding:clamp(1rem,2.5vw,1.75rem)}
+.project[data-featured] .body p{color:var(--on-navy-mute)}
+.project[data-featured] .body .tags{color:var(--gold)}
+@media(max-width:760px){
+ .project[data-featured]{grid-template-columns:1fr;grid-template-rows:auto}
+ .project[data-featured] .thumb,.project[data-featured] .embed{height:auto;aspect-ratio:16/9}
+}
 </style>
 </head>
 <body>
